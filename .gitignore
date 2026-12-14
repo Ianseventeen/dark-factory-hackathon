@@ -1,0 +1,17 @@
+# Segredos: nunca versionar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Saídas locais do harness e downloads
+band-work/checks/
+*.wsl
+.DS_Store

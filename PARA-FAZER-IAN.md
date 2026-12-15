@@ -22,7 +22,7 @@
 - [ ] **Criar a conta no OpenRouter e colocar crédito** (sugestão: US$ 10–20), só se você aprovar o modelo híbrido. A chave **não** vai no chat nem no repositório: vai no `opencode auth login`, que eu explico quando chegar a hora. *~10 min.*
 
 ## Não bloqueia
-- [ ] Passar o usuário do GitHub do Kauã para o Claude enviar o convite de colaborador.
+- [x] Convite de colaborador enviado ao Kauã (promie0421). Falta ele aceitar em https://github.com/Ianseventeen/dark-factory-hackathon/invitations
 - [ ] Confirmar que o Kauã está no time na página do Starfield Labs.
 - [ ] Ver o vídeo de boas-vindas: https://www.youtube.com/watch?v=9x3uJoTuqT4
 

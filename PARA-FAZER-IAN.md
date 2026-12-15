@@ -17,8 +17,7 @@
 ## Bloqueia o trabalho de amanhã (15/12)
 - [x] Criar o usuário Linux (`cliente`).
 - [x] Ligar o Docker no Ubuntu (testado: Docker 29.6.2 responde de dentro do WSL).
-- [ ] **Rodar o setup do harness** (pede a sua senha do Linux uma vez). *Por quê:* instala o que falta para rodar os testes oficiais. *~10 min.*
-  `wsl -d Ubuntu-24.04 -- bash /mnt/c/Users/Cliente/Downloads/Ian/Hackathons/DarkFactory/scripts/setup-wsl.sh`
+- [x] Rodar o setup do harness (verificado: Python 3.12, harness e Playwright funcionando).
 - [ ] **Criar a conta no BAND e instalar o BAND Desktop.** Conta grátis em https://app.band.ai; instalador em https://docs.band.ai/band-desktop/install. *Por quê:* é o gate 1. *~20 min.*
 - [x] Decidir os modelos: só open-weight (via OpenCode + OpenRouter).
 - [ ] **Criar a conta no OpenRouter** (https://openrouter.ai). Os modelos grátis bastam para os treinos. *Por quê:* todos os agentes usam modelos por ele. *~5 min.*

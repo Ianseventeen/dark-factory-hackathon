@@ -15,8 +15,10 @@
 - [x] Repositório privado criado: https://github.com/Ianseventeen/dark-factory-hackathon
 
 ## Bloqueia o trabalho de amanhã (15/12)
-- [ ] **Criar o usuário Linux.** Rode `wsl -d Ubuntu-24.04` e crie usuário e senha. *Por quê:* o harness oficial só roda no WSL. *~3 min.*
-- [ ] **Ligar o Docker no Ubuntu.** No Docker Desktop: Settings → Resources → WSL integration → ativar Ubuntu-24.04. *Por quê:* sem isso não é possível testar os containers dos estágios (gate 3). *~3 min.*
+- [x] Criar o usuário Linux (`cliente`).
+- [x] Ligar o Docker no Ubuntu (testado: Docker 29.6.2 responde de dentro do WSL).
+- [ ] **Rodar o setup do harness** (pede a sua senha do Linux uma vez). *Por quê:* instala o que falta para rodar os testes oficiais. *~10 min.*
+  `wsl -d Ubuntu-24.04 -- bash /mnt/c/Users/Cliente/Downloads/Ian/Hackathons/DarkFactory/scripts/setup-wsl.sh`
 - [ ] **Criar a conta no BAND e instalar o BAND Desktop.** Conta grátis em https://app.band.ai; instalador em https://docs.band.ai/band-desktop/install. *Por quê:* é o gate 1. *~20 min.*
 - [x] Decidir os modelos: só open-weight (via OpenCode + OpenRouter).
 - [ ] **Criar a conta no OpenRouter** (https://openrouter.ai). Os modelos grátis bastam para os treinos. *Por quê:* todos os agentes usam modelos por ele. *~5 min.*

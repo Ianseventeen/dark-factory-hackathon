@@ -5,3 +5,7 @@ Fábrica de software multiagente para o [Dark Factory Hackathon](https://starfie
 Time: Ian de Morais Costa, Kauã.
 
 > Em construção. Regulamento oficial: [participant guide](https://github.com/band-ai/starfield-buildathon-2026/blob/main/docs/participant-guide.md).
+
+## Documentos
+- [Proposta de arquitetura](docs/ARQUITETURA.md)
+- [Checklist do Ian](PARA-FAZER-IAN.md)

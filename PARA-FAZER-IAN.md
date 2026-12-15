@@ -18,8 +18,10 @@
 - [ ] **Criar o usuário Linux.** Rode `wsl -d Ubuntu-24.04` e crie usuário e senha. *Por quê:* o harness oficial só roda no WSL. *~3 min.*
 - [ ] **Ligar o Docker no Ubuntu.** No Docker Desktop: Settings → Resources → WSL integration → ativar Ubuntu-24.04. *Por quê:* sem isso não é possível testar os containers dos estágios (gate 3). *~3 min.*
 - [ ] **Criar a conta no BAND e instalar o BAND Desktop.** Conta grátis em https://app.band.ai; instalador em https://docs.band.ai/band-desktop/install. *Por quê:* é o gate 1. *~20 min.*
-- [ ] **Decidir os modelos** (ver docs/ARQUITETURA.md, seção Modelos). *Até:* 15/12 à noite. Enquanto você não decidir, sigo com a recomendação híbrida.
-- [ ] **Criar a conta no OpenRouter e colocar crédito** (sugestão: US$ 10–20), só se você aprovar o modelo híbrido. A chave **não** vai no chat nem no repositório: vai no `opencode auth login`, que eu explico quando chegar a hora. *~10 min.*
+- [x] Decidir os modelos: só open-weight (via OpenCode + OpenRouter).
+- [ ] **Criar a conta no OpenRouter** (https://openrouter.ai). Os modelos grátis bastam para os treinos. *Por quê:* todos os agentes usam modelos por ele. *~5 min.*
+- [ ] **Colocar US$ 10 de crédito no OpenRouter até 17/12.** *Por quê:* os modelos grátis têm limite de uso e podem travar a rodada oficial no meio; os pagos open-weight custam centavos por milhão de tokens. A chave **não** vai no chat nem no repositório: vai no `opencode auth login`, que eu explico quando chegar a hora.
+- [ ] **Instalar o OpenCode** no Windows: `npm install -g opencode-ai`. *~2 min.*
 
 ## Não bloqueia
 - [x] Convite de colaborador enviado ao Kauã (promie0421). Falta ele aceitar em https://github.com/Ianseventeen/dark-factory-hackathon/invitations
@@ -28,7 +30,6 @@
 
 ## Perguntas para a organização (Discord do Starfield ou do BAND)
 - [ ] O repositório da entrega precisa ser outro repo no GitHub, ou pode ser este com o histórico zerado?
-- [ ] Usar uma assinatura (Claude Pro, ChatGPT Plus) num agente do BAND é aceito?
 - [ ] Um script de benchmark nosso fora de `stage-N/` conta como "código escrito à mão"?
 
 ---

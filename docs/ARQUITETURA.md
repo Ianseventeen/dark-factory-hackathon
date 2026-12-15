@@ -48,11 +48,24 @@ As duas coisas são escritas de forma genérica no mandato ("quando o job trouxe
 
 Builder e optimizer escrevem código e revisam o código um do outro. Isso deixa o trabalho dividido de verdade, que é o que o critério Teamwork lê do log.
 
-## Modelos [decisão do Ian]
+## Modelos: só open-weight (decidido pelo Ian em 14/12)
 
-- **Recomendado (híbrido):** builder e optimizer no Claude Code. spec-tester e lead num modelo open-weight de código via OpenCode + OpenRouter; o modelo exato será escolhido em teste no toy track. Ter modelos diferentes no revisor ajuda a pegar erros diferentes, e ainda conversa com o foco open-weight do evento.
-- **Risco:** o Claude Pro tem limite de uso por janela de horas. Uma rodada completa com 2 agentes no Claude pode estourar esse limite no meio, e na rodada enviada não pode haver reinício. Mitigação: usar Sonnet nos agentes Claude, ou uma chave de API com orçamento fechado [A CONFIRMAR medindo no toy track].
-- Os termos de uso de assinatura (Claude Pro, ChatGPT Plus) como agente dentro do BAND ainda estão [A CONFIRMAR]. O BAND diz que cada agente usa "a sua própria assinatura ou chave". Ninguém usa a conta do outro: um agente Codex do Kauã roda na máquina e na conta dele.
+Todos os agentes rodam no **OpenCode**, que é um runtime suportado como seat no BAND Desktop, usando o **OpenRouter** como provedor [A CONFIRMAR: OpenRouter configurado dentro do OpenCode].
+Rodar modelo local está descartado: o notebook tem um i5-8365U, 16 GB de RAM e nenhuma GPU dedicada, e o guia avisa que um modelo local disputa CPU com os checks.
+
+Preços consultados na API do OpenRouter em 14/12/2026 (US$ por milhão de tokens, entrada/saída):
+
+| Uso | Agente | Modelo (a validar no toy track) | Preço |
+|---|---|---|---|
+| Treinos | todos | `z-ai/glm-5.3:free`, `nvidia/nemotron-3-ultra-550b-a55b:free` | grátis |
+| Rodada oficial | builder, optimizer | `deepseek/deepseek-v4-pro` | 0,73 / 1,58 |
+| Rodada oficial | lead | `deepseek/deepseek-v4-flash` | 0,09 / 0,18 |
+| Rodada oficial | spec-tester | `qwen/qwen3-coder-next` (outra família, para revisar com outro "olhar") | 0,12 / 0,80 |
+
+- **Por que não usar 100% grátis na rodada oficial:** os modelos `:free` têm limite de requisições por minuto e por dia [A CONFIRMAR os números exatos]. Uma rodada com 4 agentes e 4 estágios faz milhares de chamadas, e se o limite travar no meio não dá para recomeçar a rodada enviada. O grátis serve para os treinos.
+- **Orçamento estimado:** US$ 10–20 no total [A CONFIRMAR medindo no toy track]. Esse custo entra no FACTORY.md, que pede custo medido.
+- O `usage.json` do harness só lê sessões do Claude Code e do Codex. Para o OpenCode, os tokens e o custo precisam ser reportados à mão no FACTORY.md, a partir do painel do OpenRouter.
+- **Trade-off assumido:** modelos open-weight costumam errar mais que os fechados de ponta, e isso aumenta o risco de não chegar aos estágios 3 e 4. A mitigação é o próprio desenho da fábrica (testes a partir do spec, revisão cruzada e simulador). Ponto a favor: o evento declara foco em open-weight.
 
 ## Linguagem do serviço
 

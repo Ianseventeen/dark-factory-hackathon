@@ -26,7 +26,7 @@
 - [ ] **Ativar o OpenCode no BAND Desktop** (Settings → Integrations), se ainda não ativou.
 
 ## Não bloqueia
-- [x] Convite de colaborador enviado ao Kauã (promie0421). Falta ele aceitar em https://github.com/Ianseventeen/dark-factory-hackathon/invitations
+- [x] Kauã (promie0421) aceitou o convite: colaborador com permissão de escrita (conferido em 18/12).
 - [x] Passar ao Kauã o que ele precisa fazer (Ian conversou com ele em 15/12).
 - [ ] Confirmar que o Kauã está no time na página do Starfield Labs.
 - [ ] Ver o vídeo de boas-vindas: https://www.youtube.com/watch?v=9x3uJoTuqT4

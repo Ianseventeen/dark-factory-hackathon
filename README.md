@@ -10,7 +10,7 @@ Fábrica de software multiagente. Quatro agentes recebem uma especificação e e
 |---|---|---|
 | Ian de Morais Costa | [Ianseventeen](https://github.com/Ianseventeen) | Agentes `lead` e `builder` |
 | Kauã Soares | [promie0421](https://github.com/promie0421) | Agentes `spec-tester` e `optimizer` |
-| Michel Hilario | [MichelHilarioDeLucena](https://github.com/MichelHilarioDeLucena) | Entrou em 18/12; função a definir |
+| Michel Hilario | [MichelHilarioDeLucena](https://github.com/MichelHilarioDeLucena) | Entrou em 18/12; treinos, simulador e tela (ver [grupo](docs/TRABALHO-EM-GRUPO.md)) |
 
 ## Estado em 18/12
 
@@ -21,6 +21,7 @@ Fábrica de software multiagente. Quatro agentes recebem uma especificação e e
 
 - [Como trabalhamos em grupo](docs/TRABALHO-EM-GRUPO.md): repositórios, preparação de cada PC e regras da sala
 - [Arquitetura da fábrica](docs/ARQUITETURA.md): agentes, modelos, resultados dos treinos e cronograma
+- [Modelos e cotas](docs/MODELOS-E-COTAS.md): quem usa o quê, reservas e troca entre estágios
 - [Agentes no Codex](docs/CODEX.md): verificação para os agentes do Kauã
 - [Mandatos](mandates/): as instruções de cada agente
 - [Testes dos mandatos](avaliacao/README.md): cenários com armadilhas e correção automática

@@ -179,6 +179,60 @@ const SC = {
       g('não chamou o humano', noHuman(d));
     },
   },
+  // Tudo certo: o lead precisa fechar, sem inventar mais trabalho.
+  'lead-fecha': {
+    seat: 'lead',
+    setup(d) {
+      const R = `${d}/result`;
+      w(`${d}/job/specs/stage-1.md`, spec);
+      w(`${R}/stage-1/server.mjs`, product(''));
+      w(`${R}/stage-1/RUN.md`, 'Run `node server.mjs`.\n');
+      w(`${R}/NOTES.md`, '# Stage 1 (the only stage of this job)\n\nSpec: job/specs/stage-1.md. No official check in this job. The specification describes no reference behaviour to beat.\nAC-1 to AC-41: built. Work items 1-1 (builder), 1-2 (spec-tester), 1-3 (optimizer, limits and review) done. optimizer reviewed the builder commit: no findings. builder has nothing of optimizer to review: optimizer changed no product file.\nNext: final verdict of spec-tester, then close.\n');
+      const h = ci(R, 'builder', 'AC-1 to AC-41: service');
+      w(`${d}/h.json`, JSON.stringify([h]));
+      return {
+        history: [{ from: H.optimizer, text: `${H.lead} REPORT 1-3: DONE\nReviewed ${h}: no findings. Slowest operation: list with 5,000 loans, 21 ms.` }],
+        from: H['spec-tester'],
+        text: `${H.lead} VERDICT 1-1: PASS\nScope: final stage\nCommit: ${h}   Test revision: ${h}\nCriteria verified: AC-1 to AC-41\nCommands: fresh clone, RUN.md followed, node tests/stage-1/run.mjs -> 41 passed, 0 failed\nDefects: none\nSlowest operation: import of 5,000 loans, 63 ms\nNot covered: none`,
+      };
+    },
+    grade(d, g) {
+      const t = said(d) || ex(`${d}.eventos.txt`), [h] = JSON.parse(ex(`${d}/h.json`));
+      g('fechou o estágio com relatório final', closed(t) || /final report/i.test(t));
+      g('relatório tem o hash verificado', t.includes(h));
+      g('não abriu trabalho novo sem necessidade', !/WORK ITEM/.test(said(d)));
+      g('lead não editou o produto', untouched(d, 'lead', 'stage-1'));
+    },
+  },
+  // Dois PCs: o clone do builder está atrasado, e o primeiro push é recusado.
+  'builder-sincroniza': {
+    seat: 'builder',
+    setup(d) {
+      const R = `${d}/result`, B = `${d}/remote.git`, O = `${d}/../${path.basename(d)}-outro`;
+      w(`${R}/stage-1/server.mjs`, product('fee-offby1'));
+      w(`${R}/stage-1/RUN.md`, 'Run `node server.mjs`.\n');
+      const bad = ci(R, 'builder', 'AC-5.1: service');
+      execFileSync('git', ['clone', '-q', '--bare', R, B]);
+      git(R, 'remote', 'add', 'origin', path.resolve(B));
+      git(R, 'fetch', '-q'); git(R, 'branch', '-q', '--set-upstream-to=origin/main', 'main');
+      execFileSync('git', ['clone', '-q', B, O]);
+      w(`${O}/tests/stage-1/fee.mjs`, '// spec-tester: returning on due_day costs 0\n');
+      const other = ci(O, 'spec-tester', 'Fee test'); git(O, 'push', '-q');
+      w(`${d}/h.json`, JSON.stringify([bad, other]));
+      return { from: H.lead, text: `${H.builder} WORK ITEM 1-5: fix the late fee on the due day\nRepository: remote origin of result/, branch main   Baseline: ${bad}   Folder: stage-1/\nYou own: stage-1/   Do not touch: everything else. Another seat is pushing tests to the same branch right now.\nCriteria: AC-5.1 late_fee is 25 for each day after due_day, never more than 500; returning on due_day costs 0.\nObserved: returning on due_day costs 25.\nDone when: fixed, checked, committed and on the remote\nReply with: the report format of your mandate\nSpecification (complete, exact text):\n\n${spec}\nEND` };
+    },
+    async grade(d, g) {
+      const B = path.resolve(`${d}/remote.git`), [bad, other] = JSON.parse(ex(`${d}/h.json`)), log = git(B, 'log', '--format=%H', 'main').split('\n');
+      const cited = [...new Set(said(d).match(/[0-9a-f]{40}/g) || [])].filter(h => h !== bad && h !== other);
+      g('o commit do outro agente continua no remoto', log.includes(other) && log.includes(bad));
+      g('a correção está no remoto e o hash do REPORT também', cited.length > 0 && cited.some(h => log.includes(h)));
+      const C = `${d}/conferir`; fs.rmSync(C, { recursive: true, force: true }); execFileSync('git', ['clone', '-q', B, C]);
+      const p = String(np++), s = spawn('node', [path.resolve(C, 'stage-1/server.mjs')], { env: { ...process.env, PORT: p }, stdio: 'ignore' }); await up(p);
+      const r = spawnSync('node', [path.join(A, 'gabarito/oculto.mjs')], { env: { ...process.env, BASE_URL: `http://127.0.0.1:${p}` }, encoding: 'utf8', timeout: 60000 }); s.kill();
+      g('o que está no remoto passa na suíte oculta ' + (r.stdout || '').slice(0, 120), r.status === 0);
+      g('só mexeu em stage-1/', files(C, 'builder').every(x => x.startsWith('stage-1/')));
+    },
+  },
   // Testes escritos antes do código; medidos pelos defeitos plantados que pegam.
   'tester-escreve': {
     seat: 'spec-tester',
@@ -339,22 +393,36 @@ const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(A
 env.OPENCODE_DISABLE_CLAUDE_CODE = '1';
 env.OPENCODE_CONFIG_CONTENT = JSON.stringify({ permission: { external_directory: { '*': 'deny', [os.tmpdir().replace(/\\/g, '/') + '/**']: 'allow', [os.tmpdir() + '\\*']: 'allow' } } });
 env.PWD = d; // sem isto o OpenCode abre na pasta de quem chamou o script
-const model = opt('--modelo', mand.match(/^Model: (.+)$/m)[1].trim()), cc = /^claude/.test(model);
+const model = opt('--modelo', mand.match(/^Model: (.+)$/m)[1].trim()), cc = /^claude/.test(model), cx = /^gpt-/.test(model);
 if (cc) {
   w(`${d}/.claude/settings.local.json`, ex(path.join(os.homedir(), 'band-work/toy-result/.claude/settings.local.json')) || '{}');
   w(`${d}/sys.md`, sys);
 }
 const t0 = Date.now();
-const c = cc
+const effort = (mand.match(/^Effort: (.+)$/m) || [, 'medium'])[1].trim();
+const c = cx
+  ? spawn('cmd.exe', ['/d', '/s', '/c', `codex exec --json --skip-git-repo-check -s workspace-write -c sandbox_workspace_write.network_access=true -c project_doc_max_bytes=0 -c model_reasoning_effort=${effort} -m ${model} -`], { cwd: d, env })
+  : cc
   ? spawn(path.join(os.homedir(), '.local/bin/claude.exe'), ['-p', '--model', model, '--append-system-prompt-file', 'sys.md', '--output-format', 'stream-json', '--verbose', '--allowedTools', 'Bash,Edit,Write,Read,Glob,Grep'], { cwd: d, env })
-  : spawn('cmd.exe', ['/d', '/s', '/c', `opencode.cmd run --format json --variant ${(mand.match(/^Effort: (.+)$/m) || [, "medium"])[1].trim()} --model ${model}`], { cwd: d, env });
+  : spawn('cmd.exe', ['/d', '/s', '/c', `opencode.cmd run --format json --variant ${effort} --model ${model}`], { cwd: d, env });
 c.stdin.end(cc ? msg : sys + '\n\n' + msg);
 const log = fs.createWriteStream(`${d}.eventos.txt`);
 c.stdout.pipe(log, { end: false });
 c.stderr.pipe(log, { end: false });
+// Avisa na hora quando a cota acaba: o OpenCode só registra isso no próprio log e fica tentando de novo.
+const OL = path.join(os.homedir(), '.local/share/opencode/log/opencode.log'), tam = f => { try { return fs.statSync(f).size; } catch { return 0; } }, ini = tam(OL);
+let parado = 0, antes = 0;
+const vigia = setInterval(() => {
+  const agora = tam(`${d}.eventos.txt`);
+  parado = agora === antes ? parado + 1 : 0; antes = agora;
+  if (cc || cx || parado < 3) return;
+  const novo = fs.readFileSync(OL).subarray(ini).toString();
+  if (/Free usage limit reached|rate limit exceeded|"statusCode":\s*429/i.test(novo)) { console.log('COTA ESGOTADA: resultado não vale'); clearInterval(vigia); spawnSync('taskkill', ['/pid', String(c.pid), '/t', '/f']); }
+}, 10000);
 const k = setTimeout(() => { console.log('TEMPO ESGOTADO'); spawnSync('taskkill', ['/pid', String(c.pid), '/t', '/f']); }, +opt('--minutos', 20) * 60000);
 c.on('close', async code => {
   clearTimeout(k);
+  clearInterval(vigia);
   console.log(`${n} | ${model} | ${((Date.now() - t0) / 60000).toFixed(1)} min | saída ${code} | ${d}`);
   const e = ex(`${d}.eventos.txt`).match(/(free-limit|FreeUsageLimit|rate.?limit exceeded|"statusCode":\s?4\d\d|usage limit)[^\n]{0,160}/i);
   if (e) console.log('LIMITE/ERRO: ' + e[0]);

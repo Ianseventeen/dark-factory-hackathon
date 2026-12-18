@@ -11,7 +11,13 @@ Atualizado em 18/12/2026.
 | `spec-tester` | Kauã | `@rodrigueskaua998/spec-tester` | Kauã |
 | `optimizer` | Kauã | `@rodrigueskaua998/optimizer` | Kauã |
 
-Michel está na sala e é colaborador do `projeto-sepultura`. A função dele ainda não foi definida.
+Michel está na sala e é colaborador do `projeto-sepultura`. Nos estágios, ele:
+
+1. **Roda o `optimizer` no PC dele**, se tiver Codex, Claude ou conta na NVIDIA. Isso divide a cota do Kauã.
+2. **Testa cada treino como usuário:** abre a tela no celular e no computador, tenta quebrar e anota o que falhou.
+3. **Mede os treinos no simulador oficial:** a perda do nosso serviço contra a política inicial, em várias sementes.
+
+O que ele achar vira regra **genérica** nos mandatos, antes da rodada oficial. Ninguém escreve código em `stage-N/`: pela regra, esse código não contaria.
 
 Cada pessoa usa só a própria conta (BAND, Claude, ChatGPT, OpenRouter). Ninguém compartilha conta nem senha.
 

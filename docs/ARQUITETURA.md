@@ -48,7 +48,23 @@ As duas coisas são escritas de forma genérica no mandato ("quando o job trouxe
 
 Builder e optimizer escrevem código e revisam o código um do outro. Isso deixa o trabalho dividido de verdade, que é o que o critério Teamwork lê do log.
 
-## Modelos: só open-weight (decidido pelo Ian em 14/12)
+## Modelos: grátis, com o Claude Pro no builder (atualizado em 18/12)
+
+Decisões: em 17/12, "não gastar dinheiro" (só modelos grátis); em 18/12, usar a assinatura Claude Pro do Ian no builder.
+
+| Agente | Harness | Modelo | Custo |
+|---|---|---|---|
+| lead | OpenCode | `opencode/deepseek-v4.1-flash-free` | grátis |
+| builder | Claude Code | `claude-sonnet-5-5` (effort medium) | sai do limite do plano Pro |
+| spec-tester | OpenCode | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | grátis |
+| optimizer | OpenCode | `opencode/deepseek-v4.1-flash-free` | grátis |
+
+- O Claude Code roda logado no Pro do Ian, o que a Anthropic permite (binário original e assinatura do próprio usuário). Os usage credits ficam desligados: ao bater o limite, ele para em vez de cobrar. O limite de 5 h e o semanal são compartilhados com qualquer outro uso do Claude.
+- A pasta de trabalho do builder tem um `.claude/settings.local.json` (fora do git) que desliga o `CLAUDE.md` global, os plugins pessoais, os conectores do claude.ai e as skills pessoais, e fixa respostas em inglês. Assim o builder só segue o próprio mandato, como a regra exige.
+- O `usage.json` registra o builder, porque o harness lê sessões do Claude Code; os agentes no OpenCode vão à mão no FACTORY.md.
+- As seções abaixo são o plano antigo de 14/12, mantido como histórico.
+
+### Plano de 14/12 (substituído)
 
 Todos os agentes rodam no **OpenCode**, que é um runtime suportado como seat no BAND Desktop, usando o **OpenRouter** como provedor [A CONFIRMAR: OpenRouter configurado dentro do OpenCode].
 Rodar modelo local está descartado: o notebook tem um i5-8365U, 16 GB de RAM e nenhuma GPU dedicada, e o guia avisa que um modelo local disputa CPU com os checks.

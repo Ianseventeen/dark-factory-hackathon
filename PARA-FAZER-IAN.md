@@ -19,11 +19,15 @@
 - [x] Ligar o Docker no Ubuntu (testado: Docker 29.6.2 responde de dentro do WSL).
 - [x] Rodar o setup do harness (verificado: Python 3.12, harness e Playwright funcionando).
 - [x] Conta no BAND criada e BAND Desktop instalado (verificado: `band-desktop.exe` rodando).
-- [x] Decidir os modelos: só open-weight (via OpenCode + OpenRouter).
+- [x] Decidir os modelos: open-weight grátis (OpenCode + OpenRouter) e, no builder, o Claude Pro (decisão de 18/12).
+- [x] Claude Code logado com o plano Pro (`claude auth status` mostra `subscriptionType: pro`).
+- [x] Pasta de teste isolada: `toy-result/.claude/settings.local.json` desliga o seu `CLAUDE.md` global, os plugins `ecc`/`neon`, os conectores do claude.ai e as suas skills, e fixa o inglês (testado em 18/12). Repetir esse arquivo na pasta da rodada oficial.
+- [ ] **Deixar os "usage credits" desligados** em claude.ai → Settings → Usage. *Por quê:* se o limite do Pro acabar, o Claude Code para em vez de cobrar.
+- [ ] **Na rodada oficial, não usar o Claude Code em outras conversas.** *Por quê:* o limite de 5 h e o semanal são os mesmos para tudo.
 - [x] Conta no OpenRouter criada.
 - [x] OpenCode 1.19.6 instalado e ligado ao OpenRouter (verificado com `opencode.cmd auth list`). No PowerShell, use `opencode.cmd`.
-- [ ] **Colocar US$ 10 de crédito no OpenRouter HOJE (17/12)**, se ainda não colocou. *Por quê:* os modelos grátis têm limite de uso e podem travar a rodada oficial no meio.
-- [ ] **Ativar o OpenCode no BAND Desktop** (Settings → Integrations), se ainda não ativou.
+- [x] ~~Colocar crédito no OpenRouter~~: cancelado em 17/12, a decisão é não gastar dinheiro.
+- [x] OpenCode ativo no BAND Desktop (o lead e o builder responderam).
 
 ## Não bloqueia
 - [x] Kauã (promie0421) aceitou o convite: colaborador com permissão de escrita (conferido em 18/12).

@@ -1,7 +1,7 @@
 # lead
 
 Harness: OpenCode
-Model: openrouter/deepseek/deepseek-v4-pro
+Model: opencode/deepseek-v4.1-flash-free
 Effort: high
 
 ## Role

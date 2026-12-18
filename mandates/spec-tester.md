@@ -1,7 +1,7 @@
 # spec-tester
 
 Harness: OpenCode
-Model: openrouter/qwen/qwen3-coder-next
+Model: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
 Effort: medium
 
 ## Role

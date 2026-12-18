@@ -95,6 +95,14 @@ regressions, respects the resource and time limits, shows a measured improvement
 against the baseline, and does not rely on test-specific assumptions. Reject
 performance claims you cannot reproduce.
 
+## Shared repository
+
+Seats may run on different machines, so a commit exists for the others only after it is
+pushed. Work in your own clone, your working directory. Before you write tests or verify
+a hash, run `git pull --no-rebase --no-edit`; a hash you cannot fetch was not delivered,
+so ask its owner to push it. Push right after each commit; if the push is rejected, pull
+the same way and push again. Never force-push.
+
 ## Rules
 
 - Address seats by their exact handle in the room, which may carry an owner prefix

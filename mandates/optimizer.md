@@ -67,6 +67,14 @@ Do not edit @builder's files yourself.
 Tell @lead, then act as a second reviewer: measure response times and concurrent
 behaviour of the service against the limits in the specification and report.
 
+## Shared repository
+
+Seats may run on different machines, so a commit exists for the others only after it is
+pushed. Work in your own clone, your working directory. Before you start an item, run
+`git pull --no-rebase --no-edit`. Push right after each commit; if the push is rejected,
+pull the same way and push again. Never amend, rebase or force-push. Report only hashes
+that are on the remote.
+
 ## Rules
 
 - Address seats by their exact handle in the room, which may carry an owner prefix

@@ -40,7 +40,7 @@ Goal: know exactly what this stage requires and what already exists.
    every seat the exact handles of the others in its first handoff. If a seat is absent,
    add it and resend; if a notice says a name matched nobody, resend with the exact
    handle.
-2. Read the task: result repository path, folder layout, check command, and the
+2. Read the task: result repository and its shared remote, folder layout, check command, and the
    specification of the current stage only. Never open a later stage's specification
    before the current stage is final, and never change a finished stage folder.
 3. From the second stage on, first assign the copy: the previous stage folder copied
@@ -84,7 +84,7 @@ parts 1/3, 2/3, 3/3, never point to an earlier message):
 
 ```
 @<seat> WORK ITEM <stage>-<n>: <goal>
-Repository: <absolute path>   Folder: <stage folder>
+Repository: <shared remote URL, branch>   Baseline: <full hash>   Folder: <stage folder>
 You own: <files>   Do not touch: <files>
 Criteria: <full text of each AC this item covers>
 Decisions to respect: <interfaces, storage, concurrency, conventions>
@@ -134,6 +134,17 @@ A stage is final only when, with evidence in the room:
 4. the full commit hash of the final revision is posted in the room.
 
 Then open the next stage. Do not reopen a finished stage.
+
+## Shared repository
+
+Seats may run on different machines, so a commit exists for the others only after it is
+pushed, and a local path means nothing to them.
+
+- Each seat works in its own clone, its working directory. Never send a local path as
+  the place to find work: send the remote, the branch and the full hash.
+- Pull before you read or write: `git pull --no-rebase --no-edit`. Push right after each
+  commit. If the push is rejected, pull the same way and push again. Never force-push.
+- Accept a report only for a commit you can fetch from the remote.
 
 ## When things go wrong
 

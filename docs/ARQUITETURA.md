@@ -1,4 +1,6 @@
-# Proposta de arquitetura (14/12/2026)
+# Arquitetura da fábrica
+
+Proposta de 14/12/2026, atualizada em 18/12/2026.
 
 Fonte das regras: [participant guide](https://github.com/band-ai/starfield-buildathon-2026/blob/main/docs/participant-guide.md).
 O que não foi confirmado numa fonte está marcado como [A CONFIRMAR].
@@ -48,11 +50,19 @@ As duas coisas são escritas de forma genérica no mandato ("quando o job trouxe
 
 Builder e optimizer escrevem código e revisam o código um do outro. Isso deixa o trabalho dividido de verdade, que é o que o critério Teamwork lê do log.
 
-## Proposta de Kauã para o treino com Codex
+`lead` e `builder` são do Ian; `spec-tester` e `optimizer` são do Kauã. Cada um roda no PC do dono, e o código passa de um para o outro pelo GitHub. Detalhes em [TRABALHO-EM-GRUPO.md](TRABALHO-EM-GRUPO.md).
 
-A tabela abaixo registra o plano anterior dos dois agentes de Kauã. A migração
-depende da [verificação no computador que executa os agentes](CODEX.md).
-Os cabeçalhos dos mandatos devem refletir a execução real antes do envio.
+## Resultados dos treinos
+
+| Data | Treino | Agentes | Resultado |
+|---|---|---|---|
+| 18/12 | `toy`, estágio 1 | lead, builder | Teste oficial: estágio 1 passou e estágio 2 falhou, como esperado. 11 critérios, 15 testes próprios, cerca de 10 minutos do disparo ao relatório final. |
+
+O que esse treino mudou nos mandatos:
+- **Menção curta não chega.** `@builder` sozinho não foi entregue; agora todos usam o handle completo.
+- **Relatórios se cruzaram.** O lead cobrou um relatório já enviado; agora ele confere a sala e os commits antes.
+- **Veredito alinhado** (PR do Kauã). O spec-tester respondia `ACCEPTED`, mas o lead espera `PASS`.
+- **Sincronização.** Com os agentes em PCs diferentes, os mandatos passaram a exigir `git pull` e `git push`. Isso ainda não foi testado.
 
 ## Modelos: grátis, com o Claude Pro no builder (atualizado em 18/12)
 
@@ -68,26 +78,10 @@ Decisões: em 17/12, "não gastar dinheiro" (só modelos grátis); em 18/12, usa
 - O Claude Code roda logado no Pro do Ian, o que a Anthropic permite (binário original e assinatura do próprio usuário). Os usage credits ficam desligados: ao bater o limite, ele para em vez de cobrar. O limite de 5 h e o semanal são compartilhados com qualquer outro uso do Claude.
 - A pasta de trabalho do builder tem um `.claude/settings.local.json` (fora do git) que desliga o `CLAUDE.md` global, os plugins pessoais, os conectores do claude.ai e as skills pessoais, e fixa respostas em inglês. Assim o builder só segue o próprio mandato, como a regra exige.
 - O `usage.json` registra o builder, porque o harness lê sessões do Claude Code; os agentes no OpenCode vão à mão no FACTORY.md.
-- As seções abaixo são o plano antigo de 14/12, mantido como histórico.
-
-### Plano de 14/12 (substituído)
-
-Todos os agentes rodam no **OpenCode**, que é um runtime suportado como seat no BAND Desktop, usando o **OpenRouter** como provedor [A CONFIRMAR: OpenRouter configurado dentro do OpenCode].
-Rodar modelo local está descartado: o notebook tem um i5-8365U, 16 GB de RAM e nenhuma GPU dedicada, e o guia avisa que um modelo local disputa CPU com os checks.
-
-Preços consultados na API do OpenRouter em 14/12/2026 (US$ por milhão de tokens, entrada/saída):
-
-| Uso | Agente | Modelo (a validar no toy track) | Preço |
-|---|---|---|---|
-| Treinos | todos | `z-ai/glm-5.3:free`, `nvidia/nemotron-3-ultra-550b-a55b:free` | grátis |
-| Rodada oficial | builder, optimizer | `deepseek/deepseek-v4-pro` | 0,73 / 1,58 |
-| Rodada oficial | lead | `deepseek/deepseek-v4-flash` | 0,09 / 0,18 |
-| Rodada oficial | spec-tester | `qwen/qwen3-coder-next` (outra família, para revisar com outro "olhar") | 0,12 / 0,80 |
-
-- **Por que não usar 100% grátis na rodada oficial:** os modelos `:free` têm limite de requisições por minuto e por dia [A CONFIRMAR os números exatos]. Uma rodada com 4 agentes e 4 estágios faz milhares de chamadas, e se o limite travar no meio não dá para recomeçar a rodada enviada. O grátis serve para os treinos.
-- **Orçamento estimado:** US$ 10–20 no total [A CONFIRMAR medindo no toy track]. Esse custo entra no FACTORY.md, que pede custo medido.
-- O `usage.json` do harness só lê sessões do Claude Code e do Codex. Para o OpenCode, os tokens e o custo precisam ser reportados à mão no FACTORY.md, a partir do painel do OpenRouter.
-- **Trade-off assumido:** modelos open-weight costumam errar mais que os fechados de ponta, e isso aumenta o risco de não chegar aos estágios 3 e 4. A mitigação é o próprio desenho da fábrica (testes a partir do spec, revisão cruzada e simulador). Ponto a favor: o evento declara foco em open-weight.
+- Os agentes do Kauã podem passar para o Codex, com a assinatura dele do ChatGPT. Falta confirmar ([CODEX.md](CODEX.md)). Até lá, a tabela e os mandatos mostram OpenCode.
+- **Risco dos modelos grátis:** eles têm limite de uso, e não sabemos os números exatos [A CONFIRMAR]. Se o limite travar no meio da rodada oficial, aquela rodada se perde. O treino com os 4 agentes serve também para medir isso.
+- Modelo local está descartado: o notebook do Ian não tem GPU dedicada, e o guia avisa que um modelo local disputa CPU com os testes.
+- O plano de 14/12, com modelos pagos do OpenRouter, foi cancelado. Ele continua no histórico do git.
 
 ## Linguagem do serviço
 
@@ -100,11 +94,11 @@ Python com SQLite (modo WAL). O estado precisa sobreviver a um kill do container
 
 ## Cronograma
 
+O plano original previa os treinos a partir de 15/12; estamos cerca de 2 dias atrasados.
+
 | Dia | Meta |
 |---|---|
-| 15/12 | BAND Desktop + 4 agentes + toy track de ponta a ponta |
-| 16/12 | Mandatos v1; treino nos estágios 1 e 2 do Exposure |
-| 17–18/12 | Treinos com os 4 estágios; ajustes nos mandatos; benchmark do optimizer funcionando |
-| 18/12 à noite ou 19/12 | **Rodada oficial** (sala nova, repositório novo) |
-| 20/12 | Folga para uma segunda rodada oficial, se precisar; room.json, usage.json, FACTORY.md, PDF, vídeo |
-| 21/12 até 12:00 | Envio |
+| 18/12 | Feito: toy estágio 1 com lead e builder. Próximo: toy estágio 2 em diante com os 4 agentes, depois treino do Exposure estágio 1 |
+| 19/12 | Treino do Exposure; **rodada oficial** à noite (sala nova, repositório novo) |
+| 20/12 | Folga para uma segunda rodada oficial, se precisar; gitleaks e revisão antes de publicar; room.json, usage.json, FACTORY.md, PDF, vídeo |
+| 21/12 até 12:00 | Envio (prazo final 14:00) |

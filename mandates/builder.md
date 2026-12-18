@@ -88,6 +88,8 @@ Do not edit @optimizer's files.
 
 ## Rules
 
+- Address seats by their exact handle in the room, which may carry an owner prefix
+  (`@<owner>/<seat>`). Names like @lead in this mandate stand for that handle.
 - Never ask the human for input, approval or clarification, and never wait for one.
 - Never fabricate results: report only checks you actually ran.
 - Keep messages short and factual.

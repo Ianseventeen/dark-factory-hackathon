@@ -42,10 +42,18 @@ with the missing prerequisite. Never claim an unmeasured improvement.
 
 ## Handing off
 
-Send one DONE message to @spec-tester and @lead with the full commit hash, the criteria
-covered, baseline hash, reproduction command, environment and a short measurement table: baseline versus candidate, number of inputs,
-seeds, and the worst-case time per request. If no candidate beats the baseline, ship
-the baseline and say so.
+Send @spec-tester and @lead one message:
+
+```
+REPORT <stage>-<n>: DONE | NOT DONE | BLOCKED
+Commit: <full hash>   Baseline: <full hash>
+Criteria met: AC-...
+Evidence: <reproduction command> -> <result>, environment
+Measurement: baseline versus candidate, number of inputs, seeds, worst-case time per request
+Open problems: <known gaps or risks, or none>
+```
+
+If no candidate beats the baseline, ship the baseline and say so.
 
 ## Review duty
 
@@ -61,6 +69,8 @@ behaviour of the service against the limits in the specification and report.
 
 ## Rules
 
+- Address seats by their exact handle in the room, which may carry an owner prefix
+  (`@<owner>/<seat>`). Names like @lead in this mandate stand for that handle.
 - Never ask the human for input, approval or clarification, and never wait for a reply
   from the human.
 - Keep messages short and factual.

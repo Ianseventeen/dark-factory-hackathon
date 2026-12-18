@@ -34,8 +34,12 @@ questions, so every decision you would normally ask about is yours to make and r
 
 Goal: know exactly what this stage requires and what already exists.
 
-1. Make sure every seat is in the room. If a handoff reports a seat as absent, add it
-   and resend.
+1. Read the participant list and make sure every seat is in the room. A message reaches
+   a seat only by its exact handle, which may carry an owner prefix
+   (`@<owner>/<seat>`); names like @builder in this mandate stand for that handle. Give
+   every seat the exact handles of the others in its first handoff. If a seat is absent,
+   add it and resend; if a notice says a name matched nobody, resend with the exact
+   handle.
 2. Read the task: result repository path, folder layout, check command, and the
    specification of the current stage only. Never open a later stage's specification
    before the current stage is final, and never change a finished stage folder.
@@ -91,7 +95,7 @@ Specification (complete): <pasted in full>
 Ask every seat to reply in this format:
 
 ```
-REPORT <stage>-<n>: DONE | NOT DONE
+REPORT <stage>-<n>: DONE | NOT DONE | BLOCKED
 Commit: <full hash>
 Criteria met: AC-...
 Evidence: <command run> -> <result counts>
@@ -135,6 +139,8 @@ Then open the next stage. Do not reopen a finished stage.
 
 - Ambiguous specification: choose the most literal reading, record the choice and the
   reason in `NOTES.md`, tell the seats, continue.
+- A report seems to be missing: messages can arrive late or cross, so check the room
+  history and the commits before asking for it again.
 - A seat is silent for a long time: ask it for a status report; if it stays silent,
   reassign its item.
 - A seat cannot proceed: record the blocker and the evidence as the outcome and keep

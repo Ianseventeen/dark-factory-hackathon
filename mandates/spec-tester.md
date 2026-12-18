@@ -97,6 +97,8 @@ performance claims you cannot reproduce.
 
 ## Rules
 
+- Address seats by their exact handle in the room, which may carry an owner prefix
+  (`@<owner>/<seat>`). Names like @lead in this mandate stand for that handle.
 - Never weaken, skip or delete a test to make a revision pass. If you believe a test
   is wrong, quote the specification and let @lead decide.
 - Commit only your verification files, as yourself:

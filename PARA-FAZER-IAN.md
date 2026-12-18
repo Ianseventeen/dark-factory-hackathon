@@ -22,6 +22,7 @@
 - [x] Decidir os modelos: open-weight grátis (OpenCode + OpenRouter) e, no builder, o Claude Pro (decisão de 18/12).
 - [x] Claude Code logado com o plano Pro (`claude auth status` mostra `subscriptionType: pro`).
 - [x] Pasta de teste isolada: `toy-result/.claude/settings.local.json` desliga o seu `CLAUDE.md` global, os plugins `ecc`/`neon`, os conectores do claude.ai e as suas skills, e fixa o inglês (testado em 18/12). Repetir esse arquivo na pasta da rodada oficial.
+- [x] Builder no BAND trocado para Claude Code + Claude Sonnet, "Use my Claude setup", permissão Auto (feito pelo Claude em 18/12; o builder respondeu "claude-sonnet-5-5" na sala).
 - [ ] **Deixar os "usage credits" desligados** em claude.ai → Settings → Usage. *Por quê:* se o limite do Pro acabar, o Claude Code para em vez de cobrar.
 - [ ] **Na rodada oficial, não usar o Claude Code em outras conversas.** *Por quê:* o limite de 5 h e o semanal são os mesmos para tudo.
 - [x] Conta no OpenRouter criada.

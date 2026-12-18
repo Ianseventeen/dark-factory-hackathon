@@ -1,6 +1,6 @@
-# dark-factory-hackathon
+# Projeto Sepultura
 
-Fábrica de software multiagente para o [Dark Factory Hackathon](https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon) (Starfield Labs x BAND, 14–21/12/2026). Quatro agentes recebem uma especificação e entregam um serviço pronto, sem ajuda humana no meio.
+Fábrica de software multiagente. Quatro agentes recebem uma especificação e entregam um serviço pronto, sem ajuda humana no meio.
 
 > Em construção. Regulamento oficial: [participant guide](https://github.com/band-ai/starfield-buildathon-2026/blob/main/docs/participant-guide.md).
 
@@ -23,4 +23,6 @@ Fábrica de software multiagente para o [Dark Factory Hackathon](https://starfie
 - [Arquitetura da fábrica](docs/ARQUITETURA.md): agentes, modelos, resultados dos treinos e cronograma
 - [Agentes no Codex](docs/CODEX.md): verificação para os agentes do Kauã
 - [Mandatos](mandates/): as instruções de cada agente
+- [Testes dos mandatos](avaliacao/README.md): cenários com armadilhas e correção automática
+- [Regras e lições](docs/REGRAS-E-LICOES.md): auditoria do regulamento, medidas e riscos
 - [Checklist do Ian](PARA-FAZER-IAN.md)

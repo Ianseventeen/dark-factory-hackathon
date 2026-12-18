@@ -11,21 +11,21 @@
 
 ## Agora: bloqueia o treino com os 4 agentes
 
-- [ ] **Escolher o repositório do grupo** (decisão sua, 2 min). *Por quê:* os agentes do Kauã precisam ler e enviar código, e o `dark-factory-treino` é privado e só seu. *Opções:* um repositório público (recomendado para o `toy`, que não vale pontos) ou um privado com o Kauã convidado.
+- [ ] **Kauã e Michel aceitarem o convite** do repositório do grupo (1 min): https://github.com/Ianseventeen/projeto-sepultura-treino/invitations
+- [ ] **Reiniciar o BAND Desktop** (1 min). *Por quê:* ele precisa reabrir para o `lead` parar de ler o seu `CLAUDE.md` pessoal.
 - [ ] **Kauã preparar o PC dele** (~20 min). *Por quê:* sem o clone do repositório do treino, os agentes dele não enxergam o código. *Como:* [passo a passo](docs/TRABALHO-EM-GRUPO.md#preparar-o-pc-do-kauã).
 - [ ] **Kauã confirmar em que os agentes dele rodam**, OpenCode ou Codex (~10 min). *Por quê:* o cabeçalho do mandato tem que bater com o uso real, e os jurados comparam. *Como:* [CODEX.md](docs/CODEX.md).
 
 ## Antes da rodada oficial (19/12)
 
-- [ ] **Deixar os "usage credits" desligados** em claude.ai → Settings → Usage (2 min). *Por quê:* se o limite do Pro acabar, o Claude Code para em vez de cobrar.
 - [ ] **Não usar o Claude em outras conversas durante a rodada.** *Por quê:* o limite de 5 h e o semanal são os mesmos para tudo.
 - [ ] **Copiar o `.claude/settings.local.json`** de `band-work\toy-result` para a pasta da rodada oficial. *Por quê:* ele impede que o seu `CLAUDE.md` global, plugins e conectores entrem no builder.
 - [ ] Confirmar que Kauã e Michel estão no time na página do Starfield Labs (5 min). *Por quê:* sem isso, eles podem ficar fora da entrega.
 
 ## Decisões suas
 
+- [ ] **Modelos da rodada oficial (hoje).** O grátis do OpenCode travou com cerca de 330 chamadas, e uma rodada completa precisa de milhares. Recomendação: `lead` no Claude Haiku (seu Pro), `builder` no Claude Sonnet (seu Pro), `spec-tester` e `optimizer` no Codex do Kauã. Reserva sem custo: conta grátis na NVIDIA (https://build.nvidia.com), com que outro time fez os 4 estágios.
 - [ ] **Função do Michel.** Recomendação: cuidar da entrega (vídeo, PDF e `FACTORY.md`), que não depende dos agentes e hoje não tem dono. Alternativa: testar o dashboard do estágio 2 nos treinos. Decidir até 19/12.
-- [ ] **Deixar o `dark-factory-hackathon` privado até 20/12?** Hoje ele está público, com os mandatos e a estratégia à vista dos concorrentes. Recomendação: voltar para privado; o time não perde acesso.
 
 ## Não bloqueia
 
@@ -44,11 +44,15 @@
 - [x] Ubuntu 24.04 no WSL2, Docker e harness funcionando.
 - [x] BAND Desktop, OpenCode e OpenRouter funcionando. Crédito no OpenRouter cancelado: a decisão é não gastar dinheiro.
 - [x] Claude Code logado com o plano Pro, e o builder rodando nele com o Sonnet 5.5.
+- [x] Usage credits desligados (conferido em 18/12).
+- [x] 4 mandatos reescritos e testados com 8 cenários ([resultados](avaliacao/README.md)). Faltam 2 cenários do `spec-tester`.
 - [x] Pasta do builder isolada das suas configurações pessoais (testado em 18/12).
 - [x] Treino do `toy` estágio 1 com lead e builder: aprovado no teste oficial em 18/12.
 - [x] PR do Kauã (spec-tester, optimizer e Codex) revisado e mesclado.
 - [x] Repositório privado do treino criado, só seu: https://github.com/Ianseventeen/dark-factory-treino
-- [x] Kauã e Michel com permissão de escrita no `dark-factory-hackathon`.
+- [x] Kauã e Michel com permissão de escrita no `projeto-sepultura` (nome novo do repositório, público).
+- [x] Repositório público do grupo criado: https://github.com/Ianseventeen/projeto-sepultura-treino
+- [x] Brecha fechada: o `lead` lia o seu `CLAUDE.md` pessoal pelo OpenCode (18/12).
 
 ---
 

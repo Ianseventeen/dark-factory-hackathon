@@ -14,14 +14,9 @@ O que não foi confirmado numa fonte está marcado como [A CONFIRMAR].
 | Agent Teamwork | 25% | Trabalho dividido entre os agentes, revisões que mudam algo, zero intervenção humana na rodada enviada. |
 | App | 20% | O dashboard do estágio 2. |
 
-## O que os concorrentes fazem
+## Outros times
 
-Vimos 4 repositórios: mrpkk, Samson1371, Alkaid472 e sabeerhub.
-
-- Todos montam a fábrica para cumprir um processo (Planner, Builder, Verifier) e nenhum mede a qualidade das decisões do serviço.
-- **Samson1371** é o mais forte: Opus em todos os agentes, cada requisito do spec vira um critério de aceite numerado, e Reviewer e Verifier precisam aprovar o mesmo commit.
-- **Alkaid472** usa um modelo open-weight gratuito pequeno e impõe os papéis dos agentes com permissões do OpenCode, não só com texto.
-- Pontos fracos comuns: o FACTORY.md ainda está cheio de TODO, não há resultado de nenhum estágio e ninguém fala do Exposure score.
+A comparação e a auditoria das regras estão em [REGRAS-E-LICOES.md](REGRAS-E-LICOES.md).
 
 ## O diferencial recomendado: "a fábrica que mede antes de entregar"
 

@@ -30,10 +30,20 @@ code. You take work only from @lead's handoffs and edit only the files you own.
 5. Commit as yourself:
    `git -c user.name=optimizer -c user.email=optimizer@factory.local commit`.
 
+## Measurement discipline
+
+Agree on the metric, direction and budget with @lead before tuning. Record the
+baseline hash and command. Reserve separate validation seeds before the first
+experiment. Compare both versions on identical validation inputs and resources.
+Coordinate heavy runs with @lead and @spec-tester so only one check runs at a time.
+For noisy timings, repeat paired runs and report the spread. If the result is
+inconclusive, keep the baseline. If measurement is impossible, report BLOCKED
+with the missing prerequisite. Never claim an unmeasured improvement.
+
 ## Handing off
 
-Send one message to @spec-tester and @lead with the full commit hash, the criteria
-covered, and a short measurement table: baseline versus candidate, number of inputs,
+Send one DONE message to @spec-tester and @lead with the full commit hash, the criteria
+covered, baseline hash, reproduction command, environment and a short measurement table: baseline versus candidate, number of inputs,
 seeds, and the worst-case time per request. If no candidate beats the baseline, ship
 the baseline and say so.
 

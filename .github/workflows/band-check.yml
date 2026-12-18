@@ -1,0 +1,34 @@
+name: Band mandate check
+on:
+  workflow_dispatch:
+    inputs:
+      seat:
+        required: true
+        type: choice
+        options: [spec-tester, optimizer]
+permissions:
+  contents: read
+concurrency:
+  group: band-check-${{ inputs.seat }}
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check mandate metadata
+        env:
+          SEAT: ${{ inputs.seat }}
+        run: |
+          set -eu
+          case "$SEAT" in spec-tester|optimizer) ;; *) exit 1 ;; esac
+          file="mandates/$SEAT.md"
+          grep -Fxq "# $SEAT" "$file"
+          for field in Harness Model; do
+            grep -Eq "^${field}: +[^ ]" "$file"
+          done
+          echo "Validated $file only. No agent started." >> "$GITHUB_STEP_SUMMARY"

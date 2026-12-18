@@ -11,7 +11,7 @@ Atualizado em 18/12/2026.
 | `spec-tester` | Kauã | `@rodrigueskaua998/spec-tester` | Kauã |
 | `optimizer` | Kauã | `@rodrigueskaua998/optimizer` | Kauã |
 
-Michel está na sala e nos repositórios. A função dele ainda não foi definida.
+Michel está na sala e é colaborador do `dark-factory-hackathon`. A função dele ainda não foi definida.
 
 Cada pessoa usa só a própria conta (BAND, Claude, ChatGPT, OpenRouter). Ninguém compartilha conta nem senha.
 
@@ -20,7 +20,8 @@ Cada pessoa usa só a própria conta (BAND, Claude, ChatGPT, OpenRouter). Ningu�
 | Repositório | Para quê | Quem escreve |
 |---|---|---|
 | [dark-factory-hackathon](https://github.com/Ianseventeen/dark-factory-hackathon) | Mandatos, documentos e checklist | Pessoas |
-| [dark-factory-treino](https://github.com/Ianseventeen/dark-factory-treino) (privado) | Código que os agentes constroem nos treinos | Agentes |
+| [dark-factory-treino](https://github.com/Ianseventeen/dark-factory-treino) (privado, só do Ian) | Código do treino feito com `lead` e `builder` | Agentes do Ian |
+| Repositório do grupo (a definir) | Código dos treinos com os 4 agentes; precisa ser acessível ao Ian e ao Kauã | Agentes |
 | Repositório da entrega (ainda não criado) | Rodada oficial: começa vazio e fica público na entrega | Agentes |
 
 O mandato vale a partir do arquivo em `dark-factory-hackathon`. Depois de mudar um mandato, copie a versão nova para `mandates/` do repositório de resultado antes de começar a rodada.
@@ -39,13 +40,15 @@ Essas regras estão nos 4 mandatos.
 
 ## Preparar o PC do Kauã
 
-1. Aceitar o convite do [dark-factory-treino](https://github.com/Ianseventeen/dark-factory-treino/invitations).
+Depende da escolha do repositório do grupo. Nos comandos, troque `REPOSITORIO` pelo nome dele.
+
+1. Ter permissão de escrita no repositório do grupo.
 2. Ter Git e Docker Desktop instalados, com o Docker aberto.
-3. Clonar o repositório do treino e testar o acesso:
+3. Clonar o repositório do grupo e testar o acesso:
 
    ```powershell
-   git clone https://github.com/Ianseventeen/dark-factory-treino "$HOME\band-work\dark-factory-treino"
-   git -C "$HOME\band-work\dark-factory-treino" push --dry-run
+   git clone https://github.com/Ianseventeen/REPOSITORIO "$HOME\band-work\REPOSITORIO"
+   git -C "$HOME\band-work\REPOSITORIO" push --dry-run
    ```
 
 4. No BAND, em `spec-tester` e `optimizer`: **Runtime > Configuration > Working directory** = a pasta do clone, com o caminho completo.

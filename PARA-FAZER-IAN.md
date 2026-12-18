@@ -11,9 +11,9 @@
 
 ## Agora: bloqueia o treino com os 4 agentes
 
+- [ ] **Escolher o repositório do grupo** (decisão sua, 2 min). *Por quê:* os agentes do Kauã precisam ler e enviar código, e o `dark-factory-treino` é privado e só seu. *Opções:* um repositório público (recomendado para o `toy`, que não vale pontos) ou um privado com o Kauã convidado.
 - [ ] **Kauã preparar o PC dele** (~20 min). *Por quê:* sem o clone do repositório do treino, os agentes dele não enxergam o código. *Como:* [passo a passo](docs/TRABALHO-EM-GRUPO.md#preparar-o-pc-do-kauã).
 - [ ] **Kauã confirmar em que os agentes dele rodam**, OpenCode ou Codex (~10 min). *Por quê:* o cabeçalho do mandato tem que bater com o uso real, e os jurados comparam. *Como:* [CODEX.md](docs/CODEX.md).
-- [ ] **Kauã e Michel aceitarem o convite** do `dark-factory-treino` (1 min). *Como:* https://github.com/Ianseventeen/dark-factory-treino/invitations
 
 ## Antes da rodada oficial (19/12)
 
@@ -47,7 +47,7 @@
 - [x] Pasta do builder isolada das suas configurações pessoais (testado em 18/12).
 - [x] Treino do `toy` estágio 1 com lead e builder: aprovado no teste oficial em 18/12.
 - [x] PR do Kauã (spec-tester, optimizer e Codex) revisado e mesclado.
-- [x] Repositório privado do treino criado: https://github.com/Ianseventeen/dark-factory-treino
+- [x] Repositório privado do treino criado, só seu: https://github.com/Ianseventeen/dark-factory-treino
 - [x] Kauã e Michel com permissão de escrita no `dark-factory-hackathon`.
 
 ---

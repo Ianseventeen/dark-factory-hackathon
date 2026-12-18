@@ -48,6 +48,12 @@ As duas coisas são escritas de forma genérica no mandato ("quando o job trouxe
 
 Builder e optimizer escrevem código e revisam o código um do outro. Isso deixa o trabalho dividido de verdade, que é o que o critério Teamwork lê do log.
 
+## Proposta de Kauã para o treino com Codex
+
+A tabela abaixo registra o plano anterior dos dois agentes de Kauã. A migração
+depende da [verificação no computador que executa os agentes](CODEX.md).
+Os cabeçalhos dos mandatos devem refletir a execução real antes do envio.
+
 ## Modelos: grátis, com o Claude Pro no builder (atualizado em 18/12)
 
 Decisões: em 17/12, "não gastar dinheiro" (só modelos grátis); em 18/12, usar a assinatura Claude Pro do Ian no builder.

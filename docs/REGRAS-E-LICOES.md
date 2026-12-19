@@ -18,7 +18,7 @@ Ninguém consegue garantir um resultado. Estas são as medidas que acompanhamos,
 
 | Regra | Situação | O que falta |
 |---|---|---|
-| 3 ou mais agentes no BAND Desktop, cada um com mandato no nome dele, `Harness:` e `Model:` | 4 agentes, 4 mandatos | Conferir que o cabeçalho do `spec-tester` e do `optimizer` é o que o Kauã roda de fato |
+| 3 ou mais agentes no BAND Desktop, cada um com mandato no nome dele, `Harness:` e `Model:` | 4 agentes, 4 mandatos | Conferir que o cabeçalho do `spec-tester` e do `optimizer` é o que o Kauã e o Michel rodam de fato |
 | Troca de mensagens com `@handle` nos dois sentidos | Feita no treino entre `lead` e `builder` | Repetir na rodada oficial |
 | `stage-1` constrói e responde num container limpo | Passou no `toy` | Fazer no Exposure |
 | Mandatos genéricos | Verificação oficial não achou nenhum termo do desafio | Rodar de novo depois de cada mudança |

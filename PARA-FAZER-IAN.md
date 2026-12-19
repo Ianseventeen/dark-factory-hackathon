@@ -11,10 +11,11 @@
 
 ## Agora: bloqueia o treino com os 4 agentes
 
-- [ ] **Kauã e Michel aceitarem o convite** do repositório do grupo (1 min): https://github.com/Ianseventeen/projeto-sepultura-treino/invitations
-- [ ] **Reiniciar o BAND Desktop** (1 min). *Por quê:* ele precisa reabrir para o `lead` parar de ler o seu `CLAUDE.md` pessoal.
-- [ ] **Kauã preparar o PC dele** (~20 min). *Por quê:* sem o clone do repositório do treino, os agentes dele não enxergam o código. *Como:* [passo a passo](docs/TRABALHO-EM-GRUPO.md#preparar-o-pc-do-kauã).
-- [ ] **Kauã confirmar em que os agentes dele rodam**, OpenCode ou Codex (~10 min). *Por quê:* o cabeçalho do mandato tem que bater com o uso real, e os jurados comparam. *Como:* [CODEX.md](docs/CODEX.md).
+- [ ] **Reiniciar o roteador** (5 min). *Por quê:* em 18/12 às 23h o Wi-Fi estava sem internet IPv4. Sem ela, o GitHub não abre e os agentes não trocam código. *Como:* tirar da tomada por 30 s, ligar e abrir https://github.com.
+- [ ] **Abrir o BAND e ligar `lead` e `builder`** (1 min). *Por quê:* os dois estavam parados em 18/12 às 23h.
+- [ ] **Kauã aceitar o convite** (1 min): https://github.com/Ianseventeen/projeto-sepultura-treino/invitations
+- [ ] **Kauã preparar o PC** e informar o modelo exato do Codex (~30 min). *Como:* [passo a passo](docs/TRABALHO-EM-GRUPO.md#preparar-o-pc-do-kauã).
+- [ ] **Michel preparar o PC com o Antigravity** até 19/12, 14:00 (~40 min). *Por quê:* ele vai rodar o `optimizer`. Se não der, volta o do Kauã. *Como:* [passo a passo](docs/TRABALHO-EM-GRUPO.md#preparar-o-pc-do-michel).
 
 ## Antes da rodada oficial (19/12)
 
@@ -22,10 +23,7 @@
 - [ ] **Copiar o `.claude/settings.local.json`** de `band-work\toy-result` para a pasta da rodada oficial. *Por quê:* ele impede que o seu `CLAUDE.md` global, plugins e conectores entrem no builder.
 - [ ] Confirmar que Kauã e Michel estão no time na página do Starfield Labs (5 min). *Por quê:* sem isso, eles podem ficar fora da entrega.
 
-## Decisões suas
-
-- [ ] **Modelos da rodada oficial (hoje).** O grátis do OpenCode travou com cerca de 330 chamadas, e uma rodada completa precisa de milhares. Recomendação: `lead` no Claude Haiku (seu Pro), `builder` no Claude Sonnet (seu Pro), `spec-tester` e `optimizer` no Codex do Kauã. Reserva sem custo: conta grátis na NVIDIA (https://build.nvidia.com), com que outro time fez os 4 estágios.
-- [ ] **Função do Michel.** Recomendação: cuidar da entrega (vídeo, PDF e `FACTORY.md`), que não depende dos agentes e hoje não tem dono. Alternativa: testar o dashboard do estágio 2 nos treinos. Decidir até 19/12.
+- [ ] **Criar a conta da NVIDIA** (10 min), como reserva do `lead` e do `builder`. *Como:* [passo a passo](docs/MODELOS-E-COTAS.md#criar-a-reserva-da-nvidia-10-min-cada-um-com-a-sua-conta). Antes de trocar, avise: o modelo novo precisa passar nos testes.
 
 ## Não bloqueia
 
@@ -43,6 +41,8 @@
 - [x] Time: Ian, Kauã e Michel Hilario (entrou em 18/12). Todos com 18 anos ou mais.
 - [x] Ubuntu 24.04 no WSL2, Docker e harness funcionando.
 - [x] BAND Desktop, OpenCode e OpenRouter funcionando. Crédito no OpenRouter cancelado: a decisão é não gastar dinheiro.
+- [x] Modelos decididos em 18/12: `lead` no Claude Haiku, `builder` no Claude Sonnet, `spec-tester` no Codex do Kauã e `optimizer` no Antigravity do Michel.
+- [x] Michel aceitou o convite do repositório do grupo.
 - [x] Claude Code logado com o plano Pro, e o builder rodando nele com o Sonnet 5.5.
 - [x] Usage credits desligados (conferido em 18/12).
 - [x] 4 mandatos reescritos e testados com 8 cenários ([resultados](avaliacao/README.md)). Faltam 2 cenários do `spec-tester`.

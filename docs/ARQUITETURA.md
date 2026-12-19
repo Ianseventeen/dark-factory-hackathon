@@ -45,7 +45,7 @@ As duas coisas são escritas de forma genérica no mandato ("quando o job trouxe
 
 Builder e optimizer escrevem código e revisam o código um do outro. Isso deixa o trabalho dividido de verdade, que é o que o critério Teamwork lê do log.
 
-`lead` e `builder` são do Ian; `spec-tester` e `optimizer` são do Kauã. Cada um roda no PC do dono, e o código passa de um para o outro pelo GitHub. Detalhes em [TRABALHO-EM-GRUPO.md](TRABALHO-EM-GRUPO.md).
+`lead` e `builder` são do Ian; `spec-tester` é do Kauã e `optimizer` é do Michel. Cada um roda no PC do dono, e o código passa de um para o outro pelo GitHub. Detalhes em [TRABALHO-EM-GRUPO.md](TRABALHO-EM-GRUPO.md).
 
 ## Resultados dos treinos
 
@@ -68,12 +68,12 @@ Decisões: em 17/12, "não gastar dinheiro" (só modelos grátis); em 18/12, usa
 | lead | Claude Code | `claude-haiku-5-5` (effort medium) | sai do limite do plano Pro |
 | builder | Claude Code | `claude-sonnet-5-5` (effort medium) | sai do limite do plano Pro |
 | spec-tester | Codex | modelo a confirmar pelo Kauã | sai do plano ChatGPT do Kauã |
-| optimizer | Codex | modelo a confirmar pelo Kauã | sai do plano ChatGPT do Kauã |
+| optimizer | Antigravity (`antigravity-acp`) | modelo a confirmar pelo Michel | cota da conta Google do Michel |
 
 - O Claude Code roda logado no Pro do Ian, o que a Anthropic permite (binário original e assinatura do próprio usuário). Os usage credits ficam desligados: ao bater o limite, ele para em vez de cobrar. O limite de 5 h e o semanal são compartilhados com qualquer outro uso do Claude.
 - A pasta de trabalho do builder tem um `.claude/settings.local.json` (fora do git) que desliga o `CLAUDE.md` global, os plugins pessoais, os conectores do claude.ai e as skills pessoais, e fixa respostas em inglês. Assim o builder só segue o próprio mandato, como a regra exige.
-- O `usage.json` registra o builder, porque o harness lê sessões do Claude Code; os agentes no OpenCode vão à mão no FACTORY.md.
-- O Kauã vai usar o Codex (decidido em 18/12). Os cabeçalhos de `spec-tester` e `optimizer` mudam quando ele informar o modelo exato ([CODEX.md](CODEX.md)). Reservas e troca entre estágios: [MODELOS-E-COTAS.md](MODELOS-E-COTAS.md).
+- O `usage.json` registra o builder, porque o harness lê sessões do Claude Code; os agentes no OpenCode e no Antigravity vão à mão no FACTORY.md.
+- O Kauã vai usar o Codex (decidido em 18/12). O Michel só tem o Antigravity e roda o `optimizer` nele. Os cabeçalhos dos dois mandatos mudam quando cada um informar o modelo exato ([CODEX.md](CODEX.md)). Reservas e troca entre estágios: [MODELOS-E-COTAS.md](MODELOS-E-COTAS.md).
 - **Risco dos modelos grátis:** eles têm limite de uso, e não sabemos os números exatos [A CONFIRMAR]. Se o limite travar no meio da rodada oficial, aquela rodada se perde. O treino com os 4 agentes serve também para medir isso.
 - Modelo local está descartado: o notebook do Ian não tem GPU dedicada, e o guia avisa que um modelo local disputa CPU com os testes.
 - O plano de 14/12, com modelos pagos do OpenRouter, foi cancelado. Ele continua no histórico do git.

@@ -1,6 +1,6 @@
 # Agentes do Kauã no Codex: verificação antes do treino
 
-Vale para `spec-tester` e `optimizer`, que rodam no PC do Kauã. Situação em 18/12:
+Vale para o `spec-tester` e o `optimizer` reserva, no PC do Kauã. O `optimizer` titular é do Michel, no Antigravity. Situação em 18/12:
 o uso do Codex ainda não foi confirmado, e os mandatos continuam com OpenCode no
 cabeçalho. A preparação do PC está em [TRABALHO-EM-GRUPO.md](TRABALHO-EM-GRUPO.md).
 

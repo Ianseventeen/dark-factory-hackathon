@@ -9,11 +9,13 @@ Atualizado em 18/12/2026.
 | `lead` | Ian | `@ianmoraiscosta/lead` | Ian |
 | `builder` | Ian | `@ianmoraiscosta/builder` | Ian |
 | `spec-tester` | Kauã | `@rodrigueskaua998/spec-tester` | Kauã |
-| `optimizer` | Kauã | `@rodrigueskaua998/optimizer` | Kauã |
+| `optimizer` | Michel | `@michelhluce/optimizer` (ainda não criado) | Michel |
+
+Reserva do `optimizer`: o do Kauã, `@rodrigueskaua998/optimizer`. Só um dos dois entra na sala.
 
 Michel está na sala e é colaborador do `projeto-sepultura`. Nos estágios, ele:
 
-1. **Roda o `optimizer` no PC dele**, se tiver Codex, Claude ou conta na NVIDIA. Isso divide a cota do Kauã.
+1. **Roda o `optimizer` no PC dele, com o Antigravity.** Isso divide a cota do Kauã. Passo a passo em [Preparar o PC do Michel](#preparar-o-pc-do-michel).
 2. **Testa cada treino como usuário:** abre a tela no celular e no computador, tenta quebrar e anota o que falhou.
 3. **Mede os treinos no simulador oficial:** a perda do nosso serviço contra a política inicial, em várias sementes.
 
@@ -61,16 +63,45 @@ Essas regras estão nos 4 mandatos.
 7. Para o teste oficial, o `spec-tester` precisa do harness dentro do WSL. O script é [scripts/setup-wsl.sh](../scripts/setup-wsl.sh).
 8. Se os agentes forem rodar no Codex, seguir [CODEX.md](CODEX.md) e atualizar o cabeçalho dos mandatos.
 
+## Preparar o PC do Michel
+
+O BAND Desktop aceita o Antigravity, mas precisa de um componente à parte (`antigravity-acp`), que não vem no aplicativo do Antigravity. Nós ainda não testamos esse caminho.
+
+1. Instalar Git, Docker Desktop e BAND Desktop, e entrar no BAND com a própria conta.
+2. No PowerShell, com o BAND aberto, instalar o componente:
+
+   ```powershell
+   & "$env:LOCALAPPDATA\Programs\jam\bin\band.exe" provider install antigravity-acp
+   ```
+
+3. Entrar com a conta Google (abre o navegador):
+
+   ```powershell
+   & "$env:LOCALAPPDATA\Programs\jam\bin\band.exe" provider sign-in antigravity-acp
+   ```
+
+4. Clonar o repositório do grupo:
+
+   ```powershell
+   git clone https://github.com/Ianseventeen/projeto-sepultura-treino "$HOME\band-work\projeto-sepultura-treino"
+   ```
+
+5. No BAND, criar o agente `optimizer`: rodar em **Google Antigravity**, *Working directory* = a pasta do clone, e colar [mandates/optimizer.md](../mandates/optimizer.md) em **Instructions**.
+6. Mandar ao Ian o nome exato do modelo que aparece no BAND. Ele vai no cabeçalho do mandato.
+7. Esvaziar as regras globais do Antigravity, se houver. A regra do evento trata esse texto como parte do mandato.
+
+**Prazo: 19/12, 14:00.** Se não funcionar até lá, ou se a cota grátis não aguentar o treino, volta o `optimizer` do Kauã.
+
 ## Regras da sala
 
 - **Nos treinos:** depois do disparo, ninguém escreve na sala até o relatório final do `lead`. Assim o treino imita a rodada oficial.
 - **Na rodada oficial:** sala nova, repositório novo e memória dos agentes vazia. O disparo é a única mensagem humana.
 - **Menções entre agentes** só funcionam com o handle completo da tabela acima. No treino de 18/12, `@builder` sozinho não foi entregue.
-- **Os dois PCs ligados e com internet** até o fim. Se um desligar, os agentes dele param.
+- **Os três PCs ligados e com internet** até o fim. Se um desligar, os agentes dele param.
 - **Um teste pesado por vez**, porque testes em paralelo sobrecarregam o PC e falham por falta de tempo.
 
-**Plano B:** se o treino com os 4 falhar por causa dos dois PCs, os 4 agentes rodam no PC do Ian, sem o Codex do Kauã.
+**Plano B:** se o treino com os 4 falhar por causa dos PCs separados, os 4 agentes rodam no PC do Ian, sem o Codex do Kauã.
 
 ## Relatório de uso (`usage.json`)
 
-O comando `harness usage` lê os registros do Claude Code e do Codex do PC em que roda. O uso do Codex do Kauã fica no PC dele. O comando aceita outras pastas com `--home`, mas [A CONFIRMAR] com a organização como juntar dois PCs. O uso do OpenCode não aparece ali e precisa ser escrito à mão no `FACTORY.md`.
+O comando `harness usage` lê os registros do Claude Code e do Codex do PC em que roda. O uso do Codex do Kauã fica no PC dele. O comando aceita outras pastas com `--home`, mas [A CONFIRMAR] com a organização como juntar dois PCs. O uso do OpenCode e do Antigravity não aparece ali e precisa ser escrito à mão no `FACTORY.md`.

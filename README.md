@@ -9,8 +9,8 @@ Fábrica de software multiagente. Quatro agentes recebem uma especificação e e
 | Participante | GitHub | No projeto |
 |---|---|---|
 | Ian de Morais Costa | [Ianseventeen](https://github.com/Ianseventeen) | Agentes `lead` e `builder` |
-| Kauã Soares | [promie0421](https://github.com/promie0421) | Agentes `spec-tester` e `optimizer` |
-| Michel Hilario | [MichelHilarioDeLucena](https://github.com/MichelHilarioDeLucena) | Entrou em 18/12; treinos, simulador e tela (ver [grupo](docs/TRABALHO-EM-GRUPO.md)) |
+| Kauã Soares | [promie0421](https://github.com/promie0421) | Agente `spec-tester` (e `optimizer` reserva) |
+| Michel Hilario | [MichelHilarioDeLucena](https://github.com/MichelHilarioDeLucena) | Agente `optimizer`, treinos, simulador e tela (ver [grupo](docs/TRABALHO-EM-GRUPO.md)) |
 
 ## Estado em 18/12
 

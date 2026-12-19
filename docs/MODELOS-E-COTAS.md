@@ -9,9 +9,11 @@ Atualizado em 18/12/2026.
 | `lead` | Ian | Claude Haiku 5.5 (Pro) | NVIDIA grátis, pelo OpenCode |
 | `builder` | Ian | Claude Sonnet 5.5 (Pro) | NVIDIA grátis, pelo OpenCode |
 | `spec-tester` | Kauã | Codex (ChatGPT) | NVIDIA grátis, com a conta do Kauã |
-| `optimizer` | Kauã ou Michel | Codex (ChatGPT) | NVIDIA grátis, com a conta de quem roda |
+| `optimizer` | Michel | Antigravity (conta Google) | o `optimizer` do Kauã, no Codex |
 
 A cota grátis do OpenCode acaba com cerca de 330 chamadas. Ela serve só para testes.
+
+O `lead` e o `builder` ficam no Claude. Antes de passar qualquer um para a NVIDIA, rodar os testes dele com o modelo novo ([avaliação](../avaliacao/README.md)). O limite grátis do Antigravity é desconhecido [A CONFIRMAR]; o treino vai mostrar se aguenta.
 
 ## Fila de modelos
 

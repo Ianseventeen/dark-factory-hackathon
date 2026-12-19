@@ -87,10 +87,11 @@ O BAND Desktop aceita o Antigravity, mas precisa de um componente à parte (`ant
    ```
 
 5. No BAND, criar o agente `optimizer`: rodar em **Google Antigravity**, *Working directory* = a pasta do clone, e colar [mandates/optimizer.md](../mandates/optimizer.md) em **Instructions**.
-6. Mandar ao Ian o nome exato do modelo que aparece no BAND. Ele vai no cabeçalho do mandato.
-7. Esvaziar as regras globais do Antigravity, se houver. A regra do evento trata esse texto como parte do mandato.
+6. Escolher o **Gemini Helium**, com thinking **High**, que está no plano grátis. Mandar ao Ian o nome exato que aparece no BAND, porque ele vai no cabeçalho do mandato.
+7. Pedir ao agente para criar e apagar um arquivo de teste. Se aparecer pedido de permissão, liberar no BAND: na rodada oficial ninguém pode clicar.
+8. Tirar as regras globais, se existirem: `AGENTS.md` e `GEMINI.md` em `~/.gemini/` e `~/.gemini/config/`, e a pasta `~/.gemini/config/rules/`. A regra do evento trata esse texto como parte do mandato.
 
-**Prazo: 19/12, 14:00.** Se não funcionar até lá, ou se a cota grátis não aguentar o treino, volta o `optimizer` do Kauã.
+**Prazo: 19/12, 14:00.** Se não funcionar até lá, ou se a cota grátis (que só renova por semana) não aguentar, volta o `optimizer` do Kauã.
 
 ## Regras da sala
 

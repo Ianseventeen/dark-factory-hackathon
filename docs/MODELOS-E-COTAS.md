@@ -13,7 +13,7 @@ Atualizado em 18/12/2026.
 
 A cota grátis do OpenCode acaba com cerca de 330 chamadas. Ela serve só para testes.
 
-O `lead` e o `builder` ficam no Claude. Antes de passar qualquer um para a NVIDIA, rodar os testes dele com o modelo novo ([avaliação](../avaliacao/README.md)). O limite grátis do Antigravity é desconhecido [A CONFIRMAR]; o treino vai mostrar se aguenta.
+O `lead` e o `builder` ficam no Claude. Antes de passar qualquer um para a NVIDIA, rodar os testes dele com o modelo novo ([avaliação](../avaliacao/README.md)). **Atenção ao Antigravity grátis:** a cota só renova uma vez por semana, e o Google não publica o número ([planos](https://antigravity.google/docs/plans)). Se o treino gastar tudo, não sobra para a rodada oficial. O Michel anota a cota antes e depois do treino (Settings > Models). Se o treino usar mais de 20%, o `optimizer` oficial é o do Kauã.
 
 ## Fila de modelos
 

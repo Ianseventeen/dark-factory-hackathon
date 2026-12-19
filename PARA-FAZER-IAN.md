@@ -11,18 +11,15 @@
 
 ## Agora: bloqueia o treino com os 4 agentes
 
-- [ ] **Reiniciar o roteador** (5 min). *Por quê:* em 18/12 às 23h o Wi-Fi estava sem internet IPv4. Sem ela, o GitHub não abre e os agentes não trocam código. *Como:* tirar da tomada por 30 s, ligar e abrir https://github.com.
-- [ ] **Abrir o BAND e ligar `lead` e `builder`** (1 min). *Por quê:* os dois estavam parados em 18/12 às 23h.
-- [ ] **Kauã aceitar o convite** (1 min): https://github.com/Ianseventeen/projeto-sepultura-treino/invitations
 - [ ] **Kauã preparar o PC** e informar o modelo exato do Codex (~30 min). *Como:* [passo a passo](docs/TRABALHO-EM-GRUPO.md#preparar-o-pc-do-kauã).
 - [ ] **Michel preparar o PC com o Antigravity** até 19/12, 14:00 (~40 min). *Por quê:* ele vai rodar o `optimizer`. Se não der, volta o do Kauã. *Como:* [passo a passo](docs/TRABALHO-EM-GRUPO.md#preparar-o-pc-do-michel).
 
 ## Antes da rodada oficial (19/12)
 
+- [ ] **Conferir a internet** (5 min). *Por quê:* em 18/12, às 23h, o Wi-Fi ficou sem acesso a vários sites, e o `lead` e o `builder` pararam. Na rodada oficial, isso travaria tudo. *Como:* reiniciar o roteador antes e deixar o 4G do celular pronto.
 - [ ] **Não usar o Claude em outras conversas durante a rodada.** *Por quê:* o limite de 5 h e o semanal são os mesmos para tudo.
 - [ ] **Copiar o `.claude/settings.local.json`** de `band-work\toy-result` para a pasta da rodada oficial. *Por quê:* ele impede que o seu `CLAUDE.md` global, plugins e conectores entrem no builder.
 - [ ] Confirmar que Kauã e Michel estão no time na página do Starfield Labs (5 min). *Por quê:* sem isso, eles podem ficar fora da entrega.
-
 - [ ] **Criar a conta da NVIDIA** (10 min), como reserva do `lead` e do `builder`. *Como:* [passo a passo](docs/MODELOS-E-COTAS.md#criar-a-reserva-da-nvidia-10-min-cada-um-com-a-sua-conta). Antes de trocar, avise: o modelo novo precisa passar nos testes.
 
 ## Não bloqueia
@@ -42,10 +39,10 @@
 - [x] Ubuntu 24.04 no WSL2, Docker e harness funcionando.
 - [x] BAND Desktop, OpenCode e OpenRouter funcionando. Crédito no OpenRouter cancelado: a decisão é não gastar dinheiro.
 - [x] Modelos decididos em 18/12: `lead` no Claude Haiku, `builder` no Claude Sonnet, `spec-tester` no Codex do Kauã e `optimizer` no Antigravity do Michel.
-- [x] Michel aceitou o convite do repositório do grupo.
+- [x] Kauã e Michel aceitaram o convite do repositório do grupo.
 - [x] Claude Code logado com o plano Pro, e o builder rodando nele com o Sonnet 5.5.
 - [x] Usage credits desligados (conferido em 18/12).
-- [x] 4 mandatos reescritos e testados com 8 cenários ([resultados](avaliacao/README.md)). Faltam 2 cenários do `spec-tester`.
+- [x] 4 mandatos reescritos e testados com 10 cenários, todos aprovados ([resultados](avaliacao/README.md)). Falta repetir `spec-tester` e `optimizer` nos modelos finais.
 - [x] Pasta do builder isolada das suas configurações pessoais (testado em 18/12).
 - [x] Treino do `toy` estágio 1 com lead e builder: aprovado no teste oficial em 18/12.
 - [x] PR do Kauã (spec-tester, optimizer e Codex) revisado e mesclado.

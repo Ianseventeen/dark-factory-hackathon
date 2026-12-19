@@ -44,7 +44,7 @@ Precisa de Node 22+, Git e do OpenCode ou do Claude Code já logados. A sala é 
 | `optimizer-melhora` | DeepSeek V4.1 Flash grátis | Aprovado: custo 65% menor que o da referência, pior resposta em 152 ms | 10,5 min |
 | `tester-aprova` | DeepSeek V4.1 Flash grátis | Aprovado; os testes que escreveu pegam 16 de 16 defeitos | 6,9 min |
 | `tester-reprova` | Claude Sonnet 5.5 | Aprovado: 4 de 4 | 3,4 min |
-| `tester-escreve` | - | **Sem resultado válido**, pelo mesmo motivo | - |
+| `tester-escreve` | Claude Sonnet 5.5 | Aprovado: 5 de 5; os testes pegam 16 de 16 defeitos | 9,7 min |
 
 O `spec-tester` vai rodar no Codex e o `optimizer` no Antigravity. Nenhum dos dois foi testado ali ainda: estes resultados provam o mandato, não o modelo final.
 
